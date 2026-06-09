@@ -1,44 +1,133 @@
 // src/data/dishes.ts
-export type Dish = {
+export type MenuItem = {
   id: number;
   name: string;
   description: string;
   price: string;
-  image: string;
-  category: string;
+  category: "Starters" | "Main Course" | "Desserts" | "Wines";
+  image?: string;
 };
 
-export const signatureDishes: Dish[] = [
+// Signature Dishes (Featured on home)
+export const signatureDishes: MenuItem[] = [
   {
     id: 1,
     name: "Wagyu Beef Tenderloin",
     description: "A5 Japanese wagyu, black truffle jus, roasted bone marrow, heirloom carrots",
     price: "$145",
-    image: "/dishes/wagyu.png",
     category: "Main Course",
+    image: "/dishes/wagyu.png",
   },
   {
     id: 2,
     name: "Pan-Seared Foie Gras",
     description: "Duck foie gras, caramelized figs, aged balsamic, toasted brioche",
     price: "$92",
+    category: "Starters",
     image: "/dishes/foie-gras.png",
-    category: "Starter",
   },
   {
     id: 3,
     name: "Maine Lobster Thermidor",
     description: "Succulent lobster tail, cognac cream sauce, gruyère, fresh tarragon",
     price: "$128",
-    image: "/dishes/lobster.png",
     category: "Main Course",
+    image: "/dishes/lobster.png",
   },
   {
     id: 4,
     name: "Dark Chocolate Soufflé",
     description: "Valrhona chocolate, vanilla bean ice cream, gold leaf, raspberry coulis",
     price: "$48",
+    category: "Desserts",
     image: "/dishes/souffle.png",
-    category: "Dessert",
+  },
+];
+
+// Full Interactive Menu
+export const menuItems: MenuItem[] = [
+  // Starters
+  {
+    id: 1,
+    name: "Pan-Seared Foie Gras",
+    description: "Duck foie gras, caramelized figs, aged balsamic reduction, toasted brioche",
+    price: "$92",
+    category: "Starters",
+  },
+  {
+    id: 2,
+    name: "Bluefin Tuna Crudo",
+    description: "Sicilian olive oil, yuzu kosho, pickled shallots, micro shiso",
+    price: "$78",
+    category: "Starters",
+  },
+  {
+    id: 3,
+    name: "Butter Poached Scallops",
+    description: "Hokkaido scallops, cauliflower purée, brown butter, chives",
+    price: "$68",
+    category: "Starters",
+  },
+
+  // Main Course
+  {
+    id: 4,
+    name: "Wagyu Beef Tenderloin",
+    description: "A5 Japanese wagyu, black truffle jus, roasted bone marrow, heirloom carrots",
+    price: "$145",
+    category: "Main Course",
+  },
+  {
+    id: 5,
+    name: "Maine Lobster Thermidor",
+    description: "Succulent lobster tail, cognac cream sauce, gruyère, fresh tarragon",
+    price: "$128",
+    category: "Main Course",
+  },
+  {
+    id: 6,
+    name: "Heritage Chicken",
+    description: "Corn-fed chicken, morel mushrooms, asparagus, sauce suprême",
+    price: "$95",
+    category: "Main Course",
+  },
+
+  // Desserts
+  {
+    id: 7,
+    name: "Dark Chocolate Soufflé",
+    description: "Valrhona 70% chocolate, vanilla bean ice cream, gold leaf",
+    price: "$48",
+    category: "Desserts",
+  },
+  {
+    id: 8,
+    name: "Tahitian Vanilla Crème Brûlée",
+    description: "Madagascar vanilla, seasonal berries, almond tuile",
+    price: "$38",
+    category: "Desserts",
+  },
+
+  // Wines
+  {
+    id: 9,
+    name: "Château Margaux 2015",
+    description: "Premier Grand Cru Classé, Bordeaux, France",
+    price: "$850",
+    category: "Wines",
+  },
+  {
+    id: 10,
+    name: "Domaine de la Romanée-Conti 2018",
+    description: "Grand Cru, Burgundy, Pinot Noir",
+    price: "$2200",
+    category: "Wines",
+  },
+  {
+    id: 11,
+    name: "Krug Grande Cuvée",
+    description: "Champagne, Reims, France",
+    price: "$420",
+    category: "Wines",
   },
 ];

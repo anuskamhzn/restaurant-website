@@ -2,6 +2,8 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import SignatureDishes from "@/components/SignatureDishes";
+import MenuSection from "@/components/MenuSection";
+import Gallery from "@/components/Gallery";
 
 export default function Home() {
   return (
@@ -9,8 +11,10 @@ export default function Home() {
       <Navbar />
       <Hero />
       <SignatureDishes />
+      <MenuSection />
+      <Gallery />
 
-      {/* Spacer for now */}
+      {/* Spacer for next sections */}
       <div className="h-32" />
     </main>
   );
