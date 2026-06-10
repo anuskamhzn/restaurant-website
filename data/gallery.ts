@@ -55,4 +55,10 @@ export const galleryImages: GalleryImage[] = [
     alt: "Golden hour ambiance",
     category: "Interior",
   },
+  {
+    id: 9,
+    src: "/gallery/9.png",
+    alt: "Sommelier selecting vintage wine",
+    category: "Wine",
+  },
 ];

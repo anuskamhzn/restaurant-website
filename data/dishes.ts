@@ -1,4 +1,5 @@
 // src/data/dishes.ts
+
 export type MenuItem = {
   id: number;
   name: string;
@@ -8,14 +9,14 @@ export type MenuItem = {
   image?: string;
 };
 
-// Signature Dishes (Featured on home)
-export const signatureDishes: MenuItem[] = [
+// Signature Dishes
+export const signatureDishes = [
   {
     id: 1,
     name: "Wagyu Beef Tenderloin",
     description: "A5 Japanese wagyu, black truffle jus, roasted bone marrow, heirloom carrots",
     price: "$145",
-    category: "Main Course",
+    category: "Main Course" as const,
     image: "/dishes/wagyu.png",
   },
   {
@@ -23,7 +24,7 @@ export const signatureDishes: MenuItem[] = [
     name: "Pan-Seared Foie Gras",
     description: "Duck foie gras, caramelized figs, aged balsamic, toasted brioche",
     price: "$92",
-    category: "Starters",
+    category: "Starters" as const,
     image: "/dishes/foie-gras.png",
   },
   {
@@ -31,7 +32,7 @@ export const signatureDishes: MenuItem[] = [
     name: "Maine Lobster Thermidor",
     description: "Succulent lobster tail, cognac cream sauce, gruyère, fresh tarragon",
     price: "$128",
-    category: "Main Course",
+    category: "Main Course" as const,
     image: "/dishes/lobster.png",
   },
   {
@@ -39,12 +40,12 @@ export const signatureDishes: MenuItem[] = [
     name: "Dark Chocolate Soufflé",
     description: "Valrhona chocolate, vanilla bean ice cream, gold leaf, raspberry coulis",
     price: "$48",
-    category: "Desserts",
+    category: "Desserts" as const,
     image: "/dishes/souffle.png",
   },
-];
+] as const;
 
-// Full Interactive Menu
+// Full Menu Items
 export const menuItems: MenuItem[] = [
   // Starters
   {

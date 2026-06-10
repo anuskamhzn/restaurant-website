@@ -4,6 +4,9 @@ import Hero from "@/components/Hero";
 import SignatureDishes from "@/components/SignatureDishes";
 import MenuSection from "@/components/MenuSection";
 import Gallery from "@/components/Gallery";
+import Story from "@/components/Story";
+import Reservation from "@/components/Reservation";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -13,9 +16,9 @@ export default function Home() {
       <SignatureDishes />
       <MenuSection />
       <Gallery />
-
-      {/* Spacer for next sections */}
-      <div className="h-32" />
+      <Story />
+      <Reservation />
+      <Footer />
     </main>
   );
 }

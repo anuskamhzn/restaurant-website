@@ -53,14 +53,14 @@ export default function Gallery() {
         </div>
 
         {/* View More */}
-        <div className="text-center mt-16">
+        {/* <div className="text-center mt-16">
           <motion.button
             whileHover={{ scale: 1.05 }}
             className="px-10 py-4 border border-white/30 hover:border-[#D4AF37] text-white hover:text-[#D4AF37] uppercase tracking-widest text-sm rounded-full transition-all duration-300"
           >
             Load More Moments
           </motion.button>
-        </div>
+        </div> */}
       </div>
     </section>
   );

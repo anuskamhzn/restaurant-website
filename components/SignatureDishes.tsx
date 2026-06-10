@@ -6,6 +6,21 @@ import Image from "next/image";
 import { signatureDishes } from "@/data/dishes";
 
 export default function SignatureDishes() {
+  const handleSmoothScroll = (href: string) => {
+    const target = document.querySelector(href);
+    if (target) {
+      const offset = 80;
+      const elementPosition = target.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.scrollY - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+    window.history.replaceState(null, "", "/");
+  };
+
   return (
     <section id="dishes" className="py-24 bg-[#0A0A0A]">
       <div className="max-w-7xl mx-auto px-6">
@@ -81,15 +96,15 @@ export default function SignatureDishes() {
         </div>
 
         {/* View Full Menu Button */}
-        <div className="text-center mt-16">
-          <motion.a
-            href="#menu"
-            className="inline-block px-10 py-4 border border-[#D4AF37] text-[#D4AF37] uppercase tracking-widest text-sm hover:bg-[#D4AF37] hover:text-black transition-all duration-300 rounded-full"
+        {/* <div className="text-center mt-16">
+          <motion.button
+            onClick={() => handleSmoothScroll("#menu")}
+            className="inline-block px-10 py-4 border border-[#D4AF37] text-[#D4AF37] uppercase tracking-widest text-sm hover:bg-[#D4AF37] hover:text-black transition-all duration-300 rounded-full cursor-pointer"
             whileHover={{ scale: 1.05 }}
           >
             Explore Full Menu
-          </motion.a>
-        </div>
+          </motion.button>
+        </div> */}
       </div>
     </section>
   );

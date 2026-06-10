@@ -2,19 +2,35 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import Image from "next/image";
-import heroBg from "../public/gallery/hero-bg.png";
 
 export default function Hero() {
+  const handleSmoothScroll = (href: string) => {
+    const target = document.querySelector(href);
+    if (target) {
+      const offset = 80;
+      const elementPosition = target.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.scrollY - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+    window.history.replaceState(null, "", "/");
+  };
+
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image/Video */}
+      {/* Background Image */}
       <div className="absolute inset-0 bg-black">
         <Image
-          src={heroBg}
+          src="/gallery/hero-bg.png"   // ← Correct way
           alt="Lumina Restaurant"
+          fill
           className="object-cover w-full h-full opacity-80"
+          priority
+          quality={90}
         />
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/70 to-black" />
@@ -49,25 +65,23 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.6 }}
           className="mt-16 flex flex-col sm:flex-row gap-6 justify-center items-center"
         >
-          <Link href="#reservations">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-12 py-5 bg-[#D4AF37] text-black font-medium text-lg uppercase tracking-widest rounded-full hover:bg-white transition-all duration-300"
-            >
-              Reserve Your Table
-            </motion.button>
-          </Link>
+          <motion.button
+            onClick={() => handleSmoothScroll("#reservations")}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+            className="px-12 py-5 bg-[#D4AF37] text-black font-medium text-lg uppercase tracking-widest rounded-full hover:bg-white transition-all duration-300 cursor-pointer"
+          >
+            Reserve Your Table
+          </motion.button>
 
-          <Link href="#menu">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-12 py-5 border border-white/60 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] font-medium text-lg uppercase tracking-widest rounded-full transition-all duration-300"
-            >
-              Explore the Menu
-            </motion.button>
-          </Link>
+          <motion.button
+            onClick={() => handleSmoothScroll("#menu")}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+            className="px-12 py-5 border border-white/60 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] font-medium text-lg uppercase tracking-widest rounded-full transition-all duration-300 cursor-pointer"
+          >
+            Explore the Menu
+          </motion.button>
         </motion.div>
       </div>
 
